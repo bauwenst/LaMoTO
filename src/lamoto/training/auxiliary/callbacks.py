@@ -23,7 +23,7 @@ from transformers.trainer_callback import CallbackHandler
 from transformers.trainer_utils import PREFIX_CHECKPOINT_DIR
 
 from tktkt.interfaces.huggingface import TktktToHuggingFace
-from tktkt.models.stateful.base import StatefulTokeniser
+from tktkt.tokenisers.stateful.base import StatefulTokeniser
 from .backends import ModelTrainer
 
 

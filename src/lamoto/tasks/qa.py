@@ -10,7 +10,7 @@ import warnings
 from transformers.data.data_collator import DataCollatorMixin
 from transformers import DataCollator, EvalPrediction, PreTrainedTokenizerBase
 
-from tktkt.preparation.splitters import Pretokeniser, IntoWhitespacePrefixed, IsolatePunctuation, HyphenMode, PretokeniserSequence
+from tktkt.preprocessors.splitters import Pretokeniser, IntoWhitespacePrefixed, IsolatePunctuation, HyphenMode, PretokeniserSequence
 from archit.instantiation.tasks import ForExtractiveAQA, ForExtractiveQA
 from archit.instantiation.heads import TokenClassifierHeadConfig, TokenAndPooledClassifierHeadConfig, HC
 

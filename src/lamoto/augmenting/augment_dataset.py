@@ -4,7 +4,7 @@ from abc import abstractmethod, ABC
 from datasets.iterable_dataset import IterableDataset, Dataset
 from tktkt.interfaces.preprocessors import TextMapper
 from tktkt.util.printing import roundHuman
-from tktkt.preparation.perturbers import ConstantSampler, ParallelPerturber, Substitute, Insert, Pop
+from tktkt.preprocessors.perturbers import ConstantSampler, ParallelPerturber, Substitute, Insert, Pop
 
 from ..tasks._core import *
 from ..tasks._core import HC
