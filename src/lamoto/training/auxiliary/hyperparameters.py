@@ -11,7 +11,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase, PretrainedCon
 from datasets.arrow_dataset import DatasetInfoMixin
 
 from tktkt.interfaces import TokeniserWithVocabulary, TokeniserFactory
-from tktkt.interfaces.identifiers import _ProhibitDeclaringConstructor
+from tktkt.util.metaclasses import ProhibitDeclaringConstructorABC
 from archit.instantiation.abstracts import PC, HC, BaseModel
 from archit.instantiation.configs import RecursiveSerialisable, Dictable, HeadConfig
 
@@ -20,11 +20,7 @@ from .callbacks import CombinedCallback, EventType, CallbackAtExpInterval, Callb
     CallbackAtTimeInterval
 
 
-class _AbstractableWithoutConstructor(ABCMeta, _ProhibitDeclaringConstructor):
-    pass
-
-
-class _IntervalConfig(metaclass=_AbstractableWithoutConstructor):
+class _IntervalConfig(metaclass=ProhibitDeclaringConstructorABC):
     """
     A configuration dataclass for a certain way of deciding how much space there is between triggers of some kind.
     Also used for stopping strategies.
