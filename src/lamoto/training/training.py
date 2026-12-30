@@ -11,7 +11,7 @@ from transformers.utils.logging import set_verbosity_error
 from huggingface_hub.constants import HF_HUB_CACHE
 
 from archit.instantiation.abstracts import ArchitConfig
-from archit.util import torchPrint, parameterCountBaseVsHead
+from archit.util import torchPrint, parameterCountBaseVsHead, parameterTypeCount
 from fiject.applications.transformers import FijectCallback
 from tktkt.interfaces.huggingface import TktktToHuggingFace
 from tktkt.interfaces import TokeniserWithVocabulary, TokeniserFactory
@@ -271,7 +271,7 @@ class TaskTrainer:
             model.to("cuda")
             log("Model sent to GPU.")
             print("\t  Attention implementation:", model.config._attn_implementation)
-            print("\tPrecisions at construction:", ", ".join(map(lambda x: f"{x[2]} {x[0]} ({x[1]} params)", formatTypeDistribution(model))))
+            print("\tPrecisions at construction:", ", ".join(map(lambda x: f"{x[2]} {x[0]} ({x[1]} params)", formatTypeDistribution(parameterTypeCount(model)))))
 
         # ...and verify that after all of this, the model, the config and the tokeniser all agree about the pad token.
         pad_tk     = task.tokenizer.pad_token_id
@@ -478,6 +478,7 @@ class TaskTrainer:
                 )
 
         if smoke:
+            log("Smoke test passed.")
             task.resetTemporaryFields()
             return "", dict()
 
@@ -505,7 +506,7 @@ class TaskTrainer:
         # Bidirectional associations with the trainer
         env.trainer = trainer
 
-        # Lastly, do some prints (not logs).
+        # Lastly, do some prints (not logs). They are not timestamped logs because they are indent-formatted blocks.
         # Print the loaded model and a breakdown of its parameter counts.
         log("="*17 + "ARCHITECTURE" + "="*17)
         torchPrint(model)

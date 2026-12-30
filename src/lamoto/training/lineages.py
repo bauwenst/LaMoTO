@@ -31,6 +31,7 @@ from abc import ABC, abstractmethod
 from transformers import PretrainedConfig
 from dataclasses import asdict
 
+import torch
 import itertools
 
 from archit.instantiation.abstracts import BaseModel
@@ -439,7 +440,7 @@ class TrainingNode(_RunnableNode):
         self._task = task
 
     def _run(self):
-        result = self._trainer.train(task=self._task, hyperparameters=self._buildHyperparameters())
+        result = self._trainer.train(task=self._task, hyperparameters=self._buildHyperparameters(), smoke=torch.cuda.device_count() == 0)
         self._task.resetTemporaryFields()
         # self._task.resetCaches()
         return result
